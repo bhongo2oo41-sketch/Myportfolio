@@ -74,7 +74,7 @@
           <svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M0 60V34l8-6 6 4 9-14 7 8 6-5 10 13 8-9 7 6 9-16 8 11 6-5 6 7v32z" fill="#7d93ad"/><path d="M0 60V44l10-7 8 5 12-9 9 7 10-6 9 8 11-10 9 6 12-6 10 8v20z" fill="#4c6178"/><path d="M0 60V52l14-4 14 3 16-5 14 4 16-3 26 4v9z" fill="#2c3a4a"/></svg></div></div>`;
       case "chart": {
         const vals = [38, 52, 44, 66, 58, 74, 62, 81, 70, 88, 79, 95];
-        return `<div class="screen chart"><div class="chart__kpis"><span>Users<b>12.4k</b></span><span>Events<b>58k</b></span><span>Uptime<b>99.9%</b></span></div>
+        return `<div class="screen chart"><div class="chart__kpis">${(p.kpis || [["Users", "12.4k"], ["Events", "58k"], ["Uptime", "99.9%"]]).map(([k, v]) => `<span>${esc(k)}<b>${esc(v)}</b></span>`).join("")}</div>
           <div class="chart__line"></div><div class="chart__bars">${vals.map((v, i) => `<i style="--v:${v}%;animation-delay:${i * -0.2}s"></i>`).join("")}</div></div>`;
       }
       case "shop":
@@ -88,6 +88,19 @@
           <span class="n" style="left:4%;top:16%;--nc:#7c9cff"><b></b>Research</span><span class="n" style="left:4%;top:67%;--nc:#ffb86b"><b></b>Drafts</span>
           <span class="n hot" style="left:40%;top:41%;--nc:#ff8a5b"><b></b>Review</span><span class="n" style="left:74%;top:16%;--nc:#6be3a4"><b></b>Ship</span>
           <span class="n" style="left:74%;top:67%;--nc:#d68bff"><b></b>Notify</span></div>`;
+      case "chat":
+        return `<div class="screen chatui"><aside><b>CapeFix</b><span class="on">Chats</span><span>Leads</span><span>Bookings</span></aside>
+          <div class="chatui__main"><p class="bot" style="animation-delay:.3s">Hi! How can I help today?</p>
+          <p class="me" style="animation-delay:1.1s">My geyser is leaking. Can someone come on Friday?</p>
+          <p class="bot" style="animation-delay:2s">I can book that. 10:00 or 14:00?</p>
+          <p class="me" style="animation-delay:2.8s">14:00 please</p>
+          <span class="lead" style="animation-delay:3.5s">✓ Lead captured · Booking Fri 14:00</span></div></div>`;
+      case "docs":
+        return `<div class="screen docsui"><div class="docsui__page"><b>Lease_Agreement.pdf</b><i></i><i></i><i class="hit"></i><i></i><i></i><i></i><i class="hit hit--2"></i><i></i><i></i></div>
+          <div class="docsui__chat"><p class="me" style="animation-delay:.4s">What is the notice period?</p>
+          <p class="bot" style="animation-delay:1.4s">Two calendar months, in writing.<span class="cite">p. 4</span></p>
+          <p class="me" style="animation-delay:2.4s">Can I sublet?</p>
+          <p class="bot" style="animation-delay:3.2s">Only with written consent.<span class="cite">p. 7</span></p></div></div>`;
       case "poster":
         return `<div class="screen poster"><div>${esc(initials(p.title))}<small>${esc(p.title.toUpperCase())}</small></div></div>`;
       default:
@@ -102,7 +115,7 @@
       case "monitor":
         return (
           box(5, 3.5, 0.4, 9.5, 11, Z, "dev", {}) +
-          plane(1.4, 5.2, 11.3, 12.6, Z + 0.4, 90, "", "dev-neck") +
+          plane(1.4, 5.2, 11.3, 11.6, Z + 0.4, 90, "", "dev-neck") +
           plane(18, 11, 3, 12.4, Z + 3.6, 88, `<div class="bezel" style="height:100%">${scr}</div>`)
         );
       case "phone":
@@ -130,7 +143,7 @@
 
   function scene(p) {
     if (p.image) return `<img class="render" src="${esc(p.image)}" alt="" loading="lazy">`;
-    return `<div class="stage"><div class="floor-shadow"></div>
+    return `<div class="stage stage--${esc(p.device || "laptop")}"><div class="floor-shadow"></div>
       <div class="world" style="--acc:${esc(p.accent || "#9aa3ad")}">
         ${box(20, 20, 4, 2, 2, 0, "plinth")}
         ${device(p)}
@@ -142,7 +155,7 @@
   const tileHTML = (p) => `
     <a class="tile" href="#/${esc(p.slug)}" style="--ratio:${esc(p.ratio || "1/1")}" aria-label="${esc(p.title)}">
       ${scene(p)}
-      <span class="caption"><span>${esc(p.title)}</span>${icon("arrow")}</span>
+      <span class="caption"><span>${p.number ? `<em>${esc(p.number)}</em>` : ""}${esc(p.title)}</span>${icon("arrow")}</span>
     </a>`;
   const twoCol = matchMedia("(min-width: 761px)");
   function layoutWork() {
@@ -209,14 +222,24 @@
 
   function renderDetail(p) {
     const i = P.projects.indexOf(p), next = P.projects[(i + 1) % P.projects.length];
+    const words = [p.summary, p.problem, p.solution, ...(p.body || [])].join(" ").split(/\s+/).length;
+    const read = p.read || `${Math.max(1, Math.round(words / 200))} min read`;
+    const links = [
+      p.link && `<a class="out" href="${esc(p.link)}"${ext(p.link)}>${icon("arrow")}Live site</a>`,
+      p.repo && `<a class="out" href="${esc(p.repo)}"${ext(p.repo)}>${icon("github")}Source code</a>`,
+    ].filter(Boolean).join("");
     $("#detailBody").innerHTML = `
-      <div class="detail__meta"><span>Updated ${esc(p.updated || "")}</span><span>${esc(p.read || "")}</span></div>
+      <div class="detail__meta"><span>${p.number ? esc(p.number) + " · " : ""}${esc((p.tags || []).join(" · ") || p.updated || "")}</span><span>${esc(read)}</span></div>
       <div class="detail__media">${scene(p)}</div>
       <div class="detail__text">
-        ${p.link ? `<a class="out" href="${esc(p.link)}"${ext(p.link)}>${icon("arrow")}${esc(p.title)}</a>` : ""}
-        <h1>${esc(p.summary || p.title)}</h1>
+        ${links ? `<div class="links">${links}</div>` : ""}
+        <h1>${esc(p.title)}</h1>
+        ${p.summary ? `<p class="lede">${esc(p.summary)}</p>` : ""}
+        ${p.problem ? `<h2>Problem</h2><p>${esc(p.problem)}</p>` : ""}
+        ${p.solution ? `<h2>Solution</h2><p>${esc(p.solution)}</p>` : ""}
         ${(p.body || []).map((t) => `<p>${esc(t)}</p>`).join("")}
-        <a class="next" href="#/${esc(next.slug)}"><small>Next project</small><span>${esc(next.title)}${icon("arrow")}</span></a>
+        ${p.skills?.length ? `<h2>Key skills</h2><ul class="chips">${p.skills.map((k) => `<li>${esc(k)}</li>`).join("")}</ul>` : ""}
+        ${next !== p ? `<a class="next" href="#/${esc(next.slug)}"><small>Next project</small><span>${esc(next.title)}${icon("arrow")}</span></a>` : ""}
       </div>`;
     document.title = `${p.title}, ${P.name}`;
     paintSky();
