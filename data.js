@@ -2,27 +2,28 @@
    PORTFOLIO CONTENT — edit this file only.
    ========================================================================== */
 window.PROFILE = {
-  name: "Your Name",
-  firstName: "Your Name", // shown as "Hi, I'm …"
-  role: "Developer & Designer",
-  email: "hello@example.com",
+  name: "Bhongo Mdashe",
+  firstName: "Bhongo", // shown as "Hi, I'm …"
+  role: "AI Engineer",
+  email: "bhongo2oo41@gmail.com",
 
   socials: {
-    linkedin: "https://www.linkedin.com/in/your-handle",
+    linkedin: "https://www.linkedin.com/in/bhongo-mdashe-515024259/",
     github: "https://github.com/bhongo2oo41-sketch",
     x: "",
   },
 
   /* Bio paragraphs. {{key}} inserts a coloured highlight from `highlights`. */
   bio: [
-    "Idea, sketch, build, launch. {{loop}}. I'm a developer who turns rough ideas into polished products, currently building at {{studio}}.",
-    "In my spare time I'm exploring {{ai}} and creative coding, making small tools that are fun to use.",
+    "Listen, design, build, launch. {{loop}}. I'm an AI engineer who builds websites that help {{biz}} grow online.",
+    "I'm endlessly curious about {{ai}}: {{agents}} that get real work done, and the engineering behind them.",
     "See what I've {{shipped}}, {{say}}, or find me on {{socials}}",
   ],
   highlights: {
-    loop: { text: "Again", color: "gold", icon: "loop" },
-    studio: { text: "My Studio", color: "teal", icon: "spark", href: "#" },
+    loop: { text: "Repeat", color: "gold", icon: "loop" },
+    biz: { text: "small businesses", color: "teal", icon: "store", href: "#work" },
     ai: { text: "AI", color: "green", icon: "sparkle", href: "#work" },
+    agents: { text: "agents", color: "violet", icon: "spark", href: "#/agents" },
     shipped: { text: "shipped", color: "orange", icon: "box", href: "#work" },
     say: { text: "say hello", color: "pink", icon: "smile", href: "mailto:" },
   },
