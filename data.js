@@ -52,7 +52,7 @@ window.PROFILE = {
       accent: "#2bb3a3",
       ratio: "4/5",
       link: "",
-      repo: "",
+      repo: "https://github.com/bhongo2oo41-sketch/CapeFix-AI-Assistant",
     },
     {
       slug: "ai-personal-finance-analyst",
@@ -71,7 +71,7 @@ window.PROFILE = {
       accent: "#3b4652",
       ratio: "8/5",
       link: "",
-      repo: "",
+      repo: "https://github.com/bhongo2oo41-sketch/AI-Personal-Finance-Analyst",
     },
     {
       slug: "ai-document-intelligence",
@@ -89,7 +89,7 @@ window.PROFILE = {
       accent: "#3b4652",
       ratio: "8/5",
       link: "",
-      repo: "",
+      repo: "https://github.com/bhongo2oo41-sketch/AI-Document-Intelligence-System",
     },
   ],
 };
