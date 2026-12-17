@@ -1,23 +1,26 @@
 # Portfolio
 
-A developer portfolio styled like a professional-network profile: profile card with cover banner, an "open to work" badge, analytics, a featured carousel, projects shown as feed posts, experience timeline, skills with endorsements, recommendations, a messaging drawer and a ⌘K command palette. Includes light/dark themes and a mobile bottom nav.
+A minimal, studio-style developer portfolio:
+- a short intro with coloured highlight words
+- a two-column grid of projects, each shown as a device on a 3D plinth (drawn entirely in CSS)
+- hover captions and a page for each project
+- a dot-style dark-mode toggle
+- a floating link bar at the bottom of the page
 
-Plain HTML/CSS/JS with no build step and no dependencies.
+Plain HTML/CSS/JS with no build step.
 
 ## Edit your content
-All content lives in **`data.js`**: name, headline, links, projects, experience, skills and so on. Change it and refresh.
+Everything lives in **`data.js`**:
 
-- Photo: set `avatar: "me.jpg"` and add the image to the repo.
-- Banner: set `cover: "banner.jpg"`.
-- Project screenshots: add `image: "shots/pulse.png"` to a post (otherwise a generated mock-up is shown).
-- Résumé: add `resume.pdf` to the repo root.
-- Favicon initials: edit the `<link rel="icon">` line in `index.html`.
+- `name`, `firstName`, `role`, `email`, `socials`
+- `bio`: paragraphs; `{{key}}` inserts a coloured word from `highlights` (`{{socials}}` inserts your social icons)
+- `projects`: one entry per tile. Pick a `device` (laptop, monitor, phone, tv, kiosk), a `screen` (terminal, sky, chart, shop, app, shader, nodes, poster, eye), an `accent` colour and a `ratio` for the tile shape. Write the project page in `body`.
+- To use your own render or screenshot instead of the CSS scene, add `image: "images/my-project.png"` to a project.
 
 ## Run locally
-Open `index.html` in a browser, or:
 ```bash
 python3 -m http.server 8000
 ```
 
 ## Deploy (GitHub Pages)
-Repo → Settings → Pages → Source: *Deploy from a branch* → `main` / root. The site will be at `https://<user>.github.io/Myportfolio/`.
+Repo → Settings → Pages → Source: *Deploy from a branch* → `main` / root.

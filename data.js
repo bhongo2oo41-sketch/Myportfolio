@@ -1,187 +1,180 @@
 /* ==========================================================================
    PORTFOLIO CONTENT — edit this file only.
-   Everything on the page is rendered from this object.
    ========================================================================== */
 window.PROFILE = {
   name: "Your Name",
-  initials: "YN",
-  pronouns: "", // e.g. "she/her" — leave empty to hide
-  headline: "Full-Stack Developer · I build fast, delightful products for the web",
-  location: "Johannesburg, South Africa",
+  firstName: "Your Name", // shown as "Hi, I'm …"
+  role: "Developer & Designer",
   email: "hello@example.com",
-  resume: "resume.pdf", // put your CV in the repo root with this name
-  avatar: "", // path/URL to a photo; empty = generated initials avatar
-  cover: "", // path/URL to a banner image; empty = generated banner
-  company: "Freelance",
-  school: "University of Somewhere",
 
-  links: {
-    github: "https://github.com/bhongo2oo41-sketch",
+  socials: {
     linkedin: "https://www.linkedin.com/in/your-handle",
-    website: "https://bhongo2oo41-sketch.github.io/Myportfolio",
+    github: "https://github.com/bhongo2oo41-sketch",
     x: "",
   },
 
-  openTo: {
-    title: "Open to work",
-    roles: ["Full-Stack Developer", "Frontend Engineer", "Freelance projects"],
-    detail: "Remote or hybrid · Available from January 2027",
+  /* Bio paragraphs. {{key}} inserts a coloured highlight from `highlights`. */
+  bio: [
+    "Idea, sketch, build, launch. {{loop}}. I'm a developer who turns rough ideas into polished products, currently building at {{studio}}.",
+    "In my spare time I'm exploring {{ai}} and creative coding, making small tools that are fun to use.",
+    "See what I've {{shipped}}, {{say}}, or find me on {{socials}}",
+  ],
+  highlights: {
+    loop: { text: "Again", color: "gold", icon: "loop" },
+    studio: { text: "My Studio", color: "teal", icon: "spark", href: "#" },
+    ai: { text: "AI", color: "green", icon: "sparkle", href: "#work" },
+    shipped: { text: "shipped", color: "orange", icon: "box", href: "#work" },
+    say: { text: "say hello", color: "pink", icon: "smile", href: "mailto:" },
   },
 
-  stats: { views: 1284, impressions: 9420, connections: "500+" },
-
-  about:
-    "I'm a developer who cares about the details: the 60fps scroll, the accessible form, the API that's a joy to call. " +
-    "Over the last few years I've shipped dashboards, e-commerce storefronts and internal tools with React, Node and Postgres.\n\n" +
-    "I like owning features end to end — from the first Figma frame to the database migration to the deploy pipeline. " +
-    "Right now I'm exploring edge rendering, design systems and AI-assisted UX.\n\n" +
-    "Outside of code: photography, long runs and far too much coffee.",
-
-  topSkills: ["TypeScript", "React", "Node.js", "PostgreSQL", "UI Engineering"],
-
-  /* Featured: pinned items shown as cards in a horizontal carousel */
-  featured: [
-    { kind: "Project", title: "Pulse Analytics", desc: "Real-time product analytics dashboard.", link: "#post-1", hue: 212 },
-    { kind: "Link", title: "My GitHub", desc: "Open-source work and experiments.", link: "https://github.com/bhongo2oo41-sketch", hue: 265 },
-    { kind: "Article", title: "Shipping a design system in 6 weeks", desc: "What I learned building UI primitives.", link: "#post-3", hue: 160 },
-    { kind: "Project", title: "Shopfront", desc: "Headless storefront with 98 Lighthouse.", link: "#post-2", hue: 25 },
-  ],
-
-  /* Activity: projects presented as feed posts */
-  posts: [
+  /* Projects. Each card is a little 3D scene drawn in CSS.
+     device: laptop | monitor | phone | tv | kiosk
+     screen: terminal | sky | chart | shop | app | shader | nodes | poster
+     accent: any CSS colour (used for the device and screen)
+     ratio:  card shape — e.g. "4/3", "1/1", "4/5", "5/6"
+     image:  optional path to your own render/screenshot (replaces the scene) */
+  projects: [
     {
-      id: "post-1",
-      time: "2w",
+      slug: "dev-toolkit",
+      title: "My Dev Toolkit",
+      summary: "A collection of scripts and AI prompts I use every day.",
+      updated: "December 2026",
+      read: "6 min read",
+      device: "laptop",
+      screen: "terminal",
+      accent: "#2bb3a3",
+      ratio: "4/3",
+      link: "https://github.com/bhongo2oo41-sketch",
+      body: [
+        "Over the years I've collected a set of small tools that make day-to-day development faster: project scaffolds, git helpers, a few AI prompts for code review and writing tests.",
+        "This project packages them into one installable toolkit, with docs and examples for each command.",
+        "Write about the problem, what you built, and what you learned here.",
+      ],
+    },
+    {
+      slug: "watcher",
+      title: "Uptime Watcher",
+      summary: "A tiny monitor that pings my sites and blinks when one goes down.",
+      updated: "November 2026",
+      read: "4 min read",
+      device: "tv",
+      screen: "eye",
+      accent: "#2a2e35",
+      ratio: "4/5",
+      link: "#",
+      body: [
+        "A small service that checks a list of URLs every minute and shows their status on an old-school screen.",
+        "Built with Node.js, a cron job and a WebSocket feed to the dashboard.",
+      ],
+    },
+    {
+      slug: "sky",
+      title: "Live Sky for Any City",
+      summary: "A sky gradient that follows the real time of day.",
+      updated: "October 2026",
+      read: "5 min read",
+      device: "monitor",
+      screen: "sky",
+      accent: "#3b4652",
+      ratio: "1/1",
+      link: "#",
+      body: [
+        "Pick a city and the background paints the sky as it looks there right now: dawn, noon, golden hour or night.",
+        "Sun position is calculated in the browser; no API keys needed.",
+      ],
+    },
+    {
+      slug: "shader",
+      title: "Mini Shader Playground",
+      summary: "Write a few lines, watch colours flow.",
+      updated: "September 2026",
+      read: "7 min read",
+      device: "kiosk",
+      screen: "shader",
+      accent: "#c9ced6",
+      ratio: "6/5",
+      link: "#",
+      body: [
+        "A playground for fragment shaders that runs in the browser with live reload.",
+        "Includes presets, a colour picker and PNG export.",
+      ],
+    },
+    {
+      slug: "fit-app",
+      title: "Level Up, a fitness app",
+      summary: "Workouts that feel like a game.",
+      updated: "August 2026",
+      read: "9 min read",
+      device: "phone",
+      screen: "app",
+      accent: "#4f46e5",
+      ratio: "4/5",
+      link: "#",
+      body: [
+        "A mobile app that turns workouts into quests, with XP, streaks and levels.",
+        "React Native, a Node API and Postgres. Designed in Figma.",
+      ],
+    },
+    {
+      slug: "dashboard",
       title: "Pulse Analytics",
-      body:
-        "Just shipped Pulse 🚀 — a real-time analytics dashboard that streams 50k events/min over WebSockets and renders them without dropping frames.\n\n" +
-        "Highlights: virtualized tables, a custom canvas chart layer and a Postgres + TimescaleDB backend.",
-      tags: ["React", "TypeScript", "WebSockets", "TimescaleDB"],
-      live: "#",
-      repo: "https://github.com/bhongo2oo41-sketch",
-      hue: 212,
-      likes: 128,
-      comments: 14,
-      reposts: 6,
-    },
-    {
-      id: "post-2",
-      time: "1mo",
-      title: "Shopfront — headless e-commerce",
-      body:
-        "Rebuilt a client's storefront as a headless Next.js app. Time-to-interactive dropped from 6.1s to 1.4s and conversion went up 18%.\n\n" +
-        "Edge-cached product pages, optimistic cart and Stripe checkout.",
-      tags: ["Next.js", "Stripe", "Edge", "Tailwind"],
-      live: "#",
-      repo: "https://github.com/bhongo2oo41-sketch",
-      hue: 25,
-      likes: 94,
-      comments: 9,
-      reposts: 3,
-    },
-    {
-      id: "post-3",
-      time: "3mo",
-      title: "Atlas UI — a design system",
-      body:
-        "Wrote up how we went from 14 button variants to one accessible component library used across 4 products. " +
-        "Tokens, Storybook, visual regression tests and a lot of conversations with designers.",
-      tags: ["Design Systems", "Storybook", "a11y"],
-      live: "#",
-      repo: "https://github.com/bhongo2oo41-sketch",
-      hue: 160,
-      likes: 211,
-      comments: 31,
-      reposts: 17,
-    },
-  ],
-
-  experience: [
-    {
-      role: "Full-Stack Developer",
-      company: "Freelance",
-      type: "Self-employed",
-      start: "Jan 2024",
-      end: "Present",
-      location: "Remote",
-      bullets: [
-        "Delivered 12+ web apps for startups and agencies, from MVP to production.",
-        "Set up CI/CD, observability and automated testing for every client project.",
+      summary: "A real-time dashboard for product metrics.",
+      updated: "July 2026",
+      read: "6 min read",
+      device: "laptop",
+      screen: "chart",
+      accent: "#9aa3ad",
+      ratio: "5/6",
+      link: "#",
+      body: [
+        "Streams events over WebSockets and renders them without dropping frames.",
+        "React, TypeScript, a canvas chart layer and TimescaleDB.",
       ],
-      skills: ["React", "Node.js", "PostgreSQL", "AWS"],
     },
     {
-      role: "Frontend Engineer",
-      company: "Acme Labs",
-      type: "Full-time",
-      start: "Mar 2022",
-      end: "Dec 2023",
-      location: "Cape Town · Hybrid",
-      bullets: [
-        "Led the migration of a 200k-line app from JavaScript to TypeScript.",
-        "Built the company design system, cutting UI development time by ~30%.",
+      slug: "shop",
+      title: "Spice Shop",
+      summary: "An online store for a small family business.",
+      updated: "June 2026",
+      read: "5 min read",
+      device: "laptop",
+      screen: "shop",
+      accent: "#d9d4cc",
+      ratio: "4/5",
+      link: "#",
+      body: [
+        "A fast storefront with product pages, a cart and Stripe checkout.",
+        "Page loads went from six seconds to under two.",
       ],
-      skills: ["TypeScript", "React", "Storybook"],
     },
     {
-      role: "Junior Web Developer",
-      company: "Studio North",
-      type: "Full-time",
-      start: "Jun 2020",
-      end: "Feb 2022",
-      location: "Johannesburg",
-      bullets: ["Built marketing sites and CMS integrations for 20+ brands."],
-      skills: ["JavaScript", "WordPress", "SCSS"],
-    },
-  ],
-
-  education: [
-    {
-      school: "University of Somewhere",
-      degree: "BSc Computer Science",
-      start: "2017",
-      end: "2020",
-      detail: "Graduated with distinction · Final project: a collaborative code editor",
-    },
-  ],
-
-  certifications: [
-    { name: "AWS Certified Developer – Associate", issuer: "Amazon Web Services", date: "2025" },
-    { name: "Meta Front-End Developer", issuer: "Coursera", date: "2023" },
-  ],
-
-  skills: [
-    { name: "TypeScript", endorsements: 42 },
-    { name: "React", endorsements: 51 },
-    { name: "Node.js", endorsements: 33 },
-    { name: "PostgreSQL", endorsements: 21 },
-    { name: "Next.js", endorsements: 27 },
-    { name: "UI/UX Design", endorsements: 18 },
-    { name: "AWS", endorsements: 15 },
-    { name: "Testing (Jest, Playwright)", endorsements: 12 },
-  ],
-
-  recommendations: [
-    {
-      name: "Jordan Smith",
-      title: "Engineering Manager at Acme Labs",
-      relation: "Managed directly",
-      text:
-        "One of the most thoughtful engineers I've worked with. They took our messy front end and turned it into a system the whole team loves to work in.",
+      slug: "agents",
+      title: "Agent Experiments",
+      summary: "Small AI agents wired together to do real work.",
+      updated: "May 2026",
+      read: "8 min read",
+      device: "monitor",
+      screen: "nodes",
+      accent: "#3b4652",
+      ratio: "1/1",
+      link: "#",
+      body: [
+        "Experiments chaining small AI agents: one researches, one drafts, one reviews.",
+        "A node editor shows what each one is doing in real time.",
+      ],
     },
     {
-      name: "Priya Patel",
-      title: "Founder, Brightside",
-      relation: "Client",
-      text: "Delivered our MVP two weeks early, communicated clearly the entire way and sweated every detail. We'll be working together again.",
+      slug: "game-db",
+      title: "Game Item Database",
+      summary: "Search and compare thousands of in-game items.",
+      updated: "April 2026",
+      read: "4 min read",
+      device: "laptop",
+      screen: "poster",
+      accent: "#26282c",
+      ratio: "1/1",
+      link: "#",
+      body: ["A fast, filterable database with shareable builds and side-by-side comparison."],
     },
-  ],
-
-  stack: [
-    { name: "React", note: "UI library" },
-    { name: "TypeScript", note: "Language" },
-    { name: "Node.js", note: "Runtime" },
-    { name: "PostgreSQL", note: "Database" },
-    { name: "Figma", note: "Design" },
   ],
 };
